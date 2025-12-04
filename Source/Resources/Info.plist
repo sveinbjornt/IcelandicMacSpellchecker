@@ -31,7 +31,7 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright ©2025 Sveinbjörn Þórðarson. BSD license.</string>
 	<key>NSPrincipalClass</key>
-	<string>IcelandicSpellChecker</string>
+	<string>IMSpellChecker</string>
 	<key>NSServices</key>
 	<array>
 		<dict>
