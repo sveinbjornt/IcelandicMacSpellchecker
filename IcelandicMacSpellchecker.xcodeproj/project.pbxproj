@@ -10,6 +10,7 @@
 		F4186BCA2DDE662800BCC74D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = F4186BC32DDE662800BCC74D /* main.m */; };
 		F4B4D79B2DE621CC006E28DD /* NSString+Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = F4B4D79A2DE621CC006E28DD /* NSString+Extensions.m */; };
 		F4C8B9932EE1EFEB00E49EC0 /* IMSpellChecker.m in Sources */ = {isa = PBXBuildFile; fileRef = F4186BC22DDE662800BCC74D /* IMSpellChecker.m */; };
+		F4PYBRIDGE01881B3BA0001 /* PythonBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = F4PYBRIDGE01881B3BA0002 /* PythonBridge.m */; };
 		F6176B391881B3BA00A09F3B /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6176B381881B3BA00A09F3B /* Cocoa.framework */; };
 /* End PBXBuildFile section */
 
@@ -26,6 +27,8 @@
 		F4C8B9942EE1F15000E49EC0 /* IcelandicMacSpellchecker.service */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = IcelandicMacSpellchecker.service; sourceTree = "<group>"; };
 		F4F29D742DDFBDF00084B609 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F4F29D752DDFC2350084B609 /* Common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Common.h; sourceTree = "<group>"; };
+		F4PYBRIDGE01881B3BA0002 /* PythonBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PythonBridge.m; sourceTree = "<group>"; };
+		F4PYBRIDGE01881B3BA0003 /* PythonBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PythonBridge.h; sourceTree = "<group>"; };
 		F6176B371881B3BA00A09F3B /* IcelandicMacSpellchecker.service */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IcelandicMacSpellchecker.service; sourceTree = BUILT_PRODUCTS_DIR; };
 		F6176B381881B3BA00A09F3B /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -49,6 +52,8 @@
 				F4186BC32DDE662800BCC74D /* main.m */,
 				F4186BC12DDE662800BCC74D /* IMSpellChecker.h */,
 				F4186BC22DDE662800BCC74D /* IMSpellChecker.m */,
+				F4PYBRIDGE01881B3BA0003 /* PythonBridge.h */,
+				F4PYBRIDGE01881B3BA0002 /* PythonBridge.m */,
 				F4B4D7A02DE694C6006E28DD /* Util */,
 				F4F29D772DDFC6AD0084B609 /* Resources */,
 			);
@@ -152,6 +157,7 @@
 				F6176B331881B3BA00A09F3B /* Sources */,
 				F6176B341881B3BA00A09F3B /* Frameworks */,
 				F6176B351881B3BA00A09F3B /* Resources */,
+				F4PYTHON001881B3BA00A09F3B /* Embed Python Runtime */,
 			);
 			buildRules = (
 			);
@@ -209,6 +215,24 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		F4PYTHON001881B3BA00A09F3B /* Embed Python Runtime */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Embed Python Runtime";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Copy Python runtime into bundle\nFRAMEWORKS_DIR=\"${TARGET_BUILD_DIR}/${PRODUCT_NAME}.${WRAPPER_EXTENSION}/Contents/Frameworks\"\nmkdir -p \"${FRAMEWORKS_DIR}\"\ncp -R \"${SRCROOT}/Python/python/lib/libpython3.10.dylib\" \"${FRAMEWORKS_DIR}/\"\ncp -R \"${SRCROOT}/Python/python/lib/python3.10\" \"${FRAMEWORKS_DIR}/\"\n\n# Fix dylib paths to use @rpath\ninstall_name_tool -change \"/install/lib/libpython3.10.dylib\" \"@rpath/libpython3.10.dylib\" \"${TARGET_BUILD_DIR}/${PRODUCT_NAME}.${WRAPPER_EXTENSION}/Contents/MacOS/${PRODUCT_NAME}\"\ninstall_name_tool -id \"@rpath/libpython3.10.dylib\" \"${FRAMEWORKS_DIR}/libpython3.10.dylib\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		F6176B331881B3BA00A09F3B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -217,6 +241,7 @@
 				F4B4D79B2DE621CC006E28DD /* NSString+Extensions.m in Sources */,
 				F4186BCA2DDE662800BCC74D /* main.m in Sources */,
 				F4C8B9932EE1EFEB00E49EC0 /* IMSpellChecker.m in Sources */,
+				F4PYBRIDGE01881B3BA0001 /* PythonBridge.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -226,6 +251,7 @@
 		F6176B641881B3BA00A09F3B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = x86_64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
@@ -239,10 +265,26 @@
 					"DEBUG=1",
 					"$(inherited)",
 				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Python/python/include/python3.10",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/Source/Resources/Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INSTALL_PATH = /Library/Services;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Python/python/lib",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lpython3.10",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = org.sveinbjorn.IcelandicMacSpellchecker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -255,6 +297,7 @@
 		F6176B651881B3BA00A09F3B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = x86_64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
@@ -264,10 +307,26 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = NO;
 				GCC_PREFIX_HEADER = "";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Python/python/include/python3.10",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/Source/Resources/Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INSTALL_PATH = /Library/Services;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Python/python/lib",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lpython3.10",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = org.sveinbjorn.IcelandicMacSpellchecker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -309,7 +368,7 @@
 				DEVELOPMENT_TEAM = MPR54D573H;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
@@ -366,7 +425,7 @@
 				DEVELOPMENT_TEAM = MPR54D573H;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
 				GCC_NO_COMMON_BLOCKS = YES;

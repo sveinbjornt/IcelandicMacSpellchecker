@@ -5,12 +5,13 @@
 
 #import "Common.h"
 #import "IMSpellChecker.h"
+#import "PythonBridge.h"
 #import "NSString+Extensions.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface IMSpellChecker() // private interfce
-
+@property (nonatomic, strong) PythonBridge *pythonBridge;
 @end
 
 NS_ASSUME_NONNULL_END
@@ -22,6 +23,12 @@ NS_ASSUME_NONNULL_END
 - (instancetype)init {
     self = [super init];
     if (self) {
+        _pythonBridge = [PythonBridge sharedInstance];
+        BOOL success = [_pythonBridge initialize];
+        if (!success) {
+            DLog(@"Failed to initialize Python bridge");
+            return nil;
+        }
     }
     return self;
 }
@@ -39,8 +46,34 @@ findMisspelledWordInString:(NSString *)stringToCheck
               language:(NSString *)language
               ordCount:(NSInteger *)wordCount
              countOnly:(BOOL)countOnly {
-    DLog(@"%@ checking misspelled words in '%@'", SW_NAME, stringToCheck);
-    return NSMakeRange(0, stringToCheck.length);
+    DLog(@"%@ checking: '%@'", SW_NAME, stringToCheck);
+
+    // Extract words using NSLinguisticTagger
+    NSLinguisticTagger *tagger = [[NSLinguisticTagger alloc] initWithTagSchemes:@[NSLinguisticTagSchemeTokenType]
+                                                                         options:0];
+    tagger.string = stringToCheck;
+
+    __block NSRange misspelledRange = NSMakeRange(NSNotFound, 0);
+
+    [tagger enumerateTagsInRange:NSMakeRange(0, stringToCheck.length)
+                          scheme:NSLinguisticTagSchemeTokenType
+                         options:NSLinguisticTaggerOmitWhitespace | NSLinguisticTaggerOmitPunctuation
+                      usingBlock:^(NSLinguisticTag tag, NSRange tokenRange, NSRange sentenceRange, BOOL *stop) {
+        if ([tag isEqualToString:NSLinguisticTagWord]) {
+            NSString *word = [stringToCheck substringWithRange:tokenRange];
+
+            // Check word with Python/BÍN
+            BOOL isCorrect = [self.pythonBridge isWordCorrect:word];
+
+            if (!isCorrect) {
+                DLog(@"Misspelled word found: '%@' at range %@", word, NSStringFromRange(tokenRange));
+                misspelledRange = tokenRange;
+                *stop = YES;
+            }
+        }
+    }];
+
+    return misspelledRange;
 }
 
 /*
