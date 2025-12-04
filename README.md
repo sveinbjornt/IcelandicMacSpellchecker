@@ -1,0 +1,2 @@
+# Icelandic Mac Spellcheck Service
+
