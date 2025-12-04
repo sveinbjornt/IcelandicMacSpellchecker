@@ -25,6 +25,7 @@
 		F4B4D79A2DE621CC006E28DD /* NSString+Extensions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSString+Extensions.m"; sourceTree = "<group>"; };
 		F4B4D79C2DE621E2006E28DD /* NSString+Extensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSString+Extensions.h"; sourceTree = "<group>"; };
 		F4C8B9942EE1F15000E49EC0 /* IcelandicMacSpellchecker.service */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = IcelandicMacSpellchecker.service; sourceTree = "<group>"; };
+		F4C8B9952EE2140A00E49EC0 /* test_spellchecker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = test_spellchecker.m; sourceTree = "<group>"; };
 		F4F29D742DDFBDF00084B609 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F4F29D752DDFC2350084B609 /* Common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Common.h; sourceTree = "<group>"; };
 		F4PYBRIDGE01881B3BA0002 /* PythonBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PythonBridge.m; sourceTree = "<group>"; };
@@ -123,6 +124,7 @@
 				6743673DB3EC51613C35FC51 /* .gitignore */,
 				F4F29D742DDFBDF00084B609 /* README.md */,
 				F491A6D12DE0C9A70097B4C7 /* Makefile */,
+				F4C8B9952EE2140A00E49EC0 /* test_spellchecker.m */,
 				F4186BC42DDE662800BCC74D /* Source */,
 				F6DFC4BA1881682800F30522 /* Frameworks */,
 				F491A6CB2DE0C8F90097B4C7 /* assets */,

@@ -25,3 +25,4 @@ DerivedData
 .claude
 products/*
 Python/
+test_spellchecker

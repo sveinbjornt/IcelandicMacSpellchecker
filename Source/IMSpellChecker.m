@@ -79,14 +79,17 @@ findMisspelledWordInString:(NSString *)stringToCheck
 /*
     Suggest guesses for the correct spelling of the given
     misspelled word in the specified language.
-    
-    // TODO: Create a map of corrections from last API results?
  */
-//- (NSArray<NSString *> *)spellServer:(NSSpellServer *)sender
-//               suggestGuessesForWord:(NSString *)word
-//                          inLanguage:(NSString *)language {
-//    DLog(@"%@ suggesting guesses for word '%@'", SW_NAME, word);
-//    return @[];
-//}
+- (NSArray<NSString *> *)spellServer:(NSSpellServer *)sender
+               suggestGuessesForWord:(NSString *)word
+                          inLanguage:(NSString *)language {
+    DLog(@"%@ suggesting guesses for word '%@'", SW_NAME, word);
+
+    // Get suggestions from reynir-correct (max 10 suggestions)
+    NSArray<NSString *> *suggestions = [self.pythonBridge suggestionsForWord:word maxSuggestions:10];
+
+    DLog(@"Returning %ld suggestions for '%@'", (long)suggestions.count, word);
+    return suggestions;
+}
 
 @end

@@ -26,11 +26,20 @@ int main(int argc, const char * argv[]) {
             @"xxxzzz",      // nonsense - incorrect
             @"hallo",       // hello (incorrect in Icelandic)
             @"bíll",        // car - correct
+            @"vetvangur",
         ];
 
         for (NSString *word in testWords) {
             BOOL isCorrect = [bridge isWordCorrect:word];
             NSLog(@"  %@ '%@': %@", isCorrect ? @"✅" : @"❌", word, isCorrect ? @"correct" : @"incorrect");
+
+            // If incorrect, get suggestions
+            if (!isCorrect) {
+                NSArray<NSString *> *suggestions = [bridge suggestionsForWord:word maxSuggestions:5];
+                if (suggestions.count > 0) {
+                    NSLog(@"     Suggestions: %@", [suggestions componentsJoinedByString:@", "]);
+                }
+            }
         }
 
         NSLog(@"\n✅ Test complete!");

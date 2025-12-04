@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)cleanup;
 
 - (BOOL)isWordCorrect:(NSString *)word;
-- (NSArray<NSString *> *)suggestionsForWord:(NSString *)word;
+- (NSArray<NSString *> *)suggestionsForWord:(NSString *)word maxSuggestions:(NSInteger)maxSuggestions;
 
 @end
 
