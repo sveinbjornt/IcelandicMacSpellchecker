@@ -10,6 +10,7 @@
 		F4186BCA2DDE662800BCC74D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = F4186BC32DDE662800BCC74D /* main.m */; };
 		F4B4D79B2DE621CC006E28DD /* NSString+Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = F4B4D79A2DE621CC006E28DD /* NSString+Extensions.m */; };
 		F4C8B9932EE1EFEB00E49EC0 /* IMSpellChecker.m in Sources */ = {isa = PBXBuildFile; fileRef = F4186BC22DDE662800BCC74D /* IMSpellChecker.m */; };
+		F4C8B9972EE2315F00E49EC0 /* IcelandicMacSpellchecker.icns in Resources */ = {isa = PBXBuildFile; fileRef = F4C8B9962EE2315F00E49EC0 /* IcelandicMacSpellchecker.icns */; };
 		F4PYBRIDGE01881B3BA0001 /* PythonBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = F4PYBRIDGE01881B3BA0002 /* PythonBridge.m */; };
 		F6176B391881B3BA00A09F3B /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6176B381881B3BA00A09F3B /* Cocoa.framework */; };
 /* End PBXBuildFile section */
@@ -26,6 +27,7 @@
 		F4B4D79C2DE621E2006E28DD /* NSString+Extensions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSString+Extensions.h"; sourceTree = "<group>"; };
 		F4C8B9942EE1F15000E49EC0 /* IcelandicMacSpellchecker.service */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = IcelandicMacSpellchecker.service; sourceTree = "<group>"; };
 		F4C8B9952EE2140A00E49EC0 /* test_spellchecker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = test_spellchecker.m; sourceTree = "<group>"; };
+		F4C8B9962EE2315F00E49EC0 /* IcelandicMacSpellchecker.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = IcelandicMacSpellchecker.icns; sourceTree = "<group>"; };
 		F4F29D742DDFBDF00084B609 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F4F29D752DDFC2350084B609 /* Common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Common.h; sourceTree = "<group>"; };
 		F4PYBRIDGE01881B3BA0002 /* PythonBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PythonBridge.m; sourceTree = "<group>"; };
@@ -111,6 +113,7 @@
 		F4F29D772DDFC6AD0084B609 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				F4C8B9962EE2315F00E49EC0 /* IcelandicMacSpellchecker.icns */,
 				F4186BBD2DDE662800BCC74D /* Info.plist */,
 				F4F29D762DDFC6980084B609 /* en.lproj */,
 			);
@@ -212,6 +215,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F4C8B9972EE2315F00E49EC0 /* IcelandicMacSpellchecker.icns in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
